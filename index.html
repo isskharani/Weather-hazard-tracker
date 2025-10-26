@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather & Hazard Tracker</title>
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Weather Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.10/css/weather-icons.min.css" />
+
+  <!-- Skycons for animated icons -->
+  <script src="https://darkskyapp.github.io/skycons/skycons.js"></script>
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- ================= Header ================= -->
+    <header>
+      <h1>🌤️ Weather & Hazard Tracker</h1>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Enter city name..."
+          aria-label="Enter city name"
+        />
+        <button id="searchBtn" type="button">🔍 Search</button>
+      </div>
+
+      <!-- Theme Switch -->
+      <div class="theme-toggle">
+        <input type="checkbox" id="themeSwitch" />
+        <label for="themeSwitch" class="switch"></label>
+      </div>
+    </header>
+
+    <!-- ================= Main Content ================= -->
+    <main>
+      <!-- Weather Results -->
+      <section id="result" class="card">
+        <p>Search for a city to view its weather.</p>
+      </section>
+
+      <!-- 5-Day Forecast -->
+      <section id="forecast" class="card">
+        <h2>5-Day Forecast</h2>
+        <div id="forecastContainer" class="forecast-container">
+          <p>No forecast available yet.</p>
+        </div>
+      </section>
+
+      <!-- Interactive Map -->
+      <section id="map" class="card"></section>
+
+      <!-- Recent Searches -->
+      <section id="recentSearches" class="card">
+        <h2>Recent Searches</h2>
+        <p>No recent searches yet.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Main Script -->
+  <script defer src="script.js"></script>
+
+</body>
+</html>

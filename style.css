@@ -1,0 +1,502 @@
+/* ===============================
+   🌦️ WEATHER & HAZARD TRACKER CSS
+   =============================== */
+
+/* -------- Base Reset -------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  color: #222;
+  min-height: 100vh;
+  padding: 2rem;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* -------- Header -------- */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: #0077b6;
+}
+
+/* -------- Search Section -------- */
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#cityInput {
+  padding: 0.7rem 1rem;
+  border: 2px solid #0077b6;
+  border-radius: 8px;
+  width: 60%;
+  outline: none;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#cityInput:focus {
+  border-color: #00b4d8;
+  box-shadow: 0 0 8px rgba(0, 183, 255, 0.4);
+}
+
+#searchBtn {
+  padding: 0.7rem 1.2rem;
+  background: #00b4d8;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#searchBtn:hover {
+  background: #0096c7;
+  transform: scale(1.05);
+}
+
+/* -------- Result & Forecast Section -------- */
+#result {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+#forecastContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* -------- Forecast Cards -------- */
+.forecast-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.forecast-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Animated Weather Icons */
+.wi {
+  font-size: 3rem;
+  margin: 0.6rem 0;
+  animation: floatIcon 3s ease-in-out infinite;
+  color: #0077b6;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* -------- Map Section -------- */
+#map {
+  height: 400px;
+  border-radius: 15px;
+  margin: 2rem 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* -------- Recent Searches -------- */
+#recentSearches {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  margin-top: 2rem;
+}
+
+#recentSearches h2 {
+  color: #0077b6;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+#recentSearches ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+#recentSearches li {
+  background: #00b4d8;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#recentSearches li:hover {
+  background: #0096c7;
+  transform: scale(1.05);
+}
+
+/* -------- Dark Mode -------- */
+body.dark-mode {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #f5f5f5;
+}
+
+body.dark-mode h1 {
+  color: #90e0ef;
+}
+
+body.dark-mode .forecast-card {
+  background: rgba(30, 30, 30, 0.9);
+  color: #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 255, 255, 0.1);
+}
+
+body.dark-mode .wi {
+  color: #00eaff;
+}
+
+body.dark-mode #recentSearches {
+  background: rgba(40, 40, 40, 0.95);
+}
+
+body.dark-mode #recentSearches li {
+  background: #00b4d8;
+}
+
+/* -------- Responsiveness -------- */
+@media (max-width: 768px) {
+  #cityInput {
+    width: 70%;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  .forecast-card {
+    padding: 0.8rem;
+  }
+}
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  background: linear-gradient(to bottom, #cceeff, #f4faff);
+  transition: background 0.5s ease;
+}
+
+.dark-mode {
+  background: linear-gradient(to bottom, #1e1e2f, #2a2a40);
+  color: #f8f8ff;
+}
+
+
+
+#searchBtn:hover {
+  background-color: #2385bf;
+}
+
+#themeSwitch {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+#result {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 60%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+#forecastContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.forecast-card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  width: 160px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.forecast-card:hover {
+  transform: scale(1.05);
+  background: #eaf6ff;
+}
+
+.animated-icon {
+  animation: bounce 1.5s infinite ease-in-out;
+  display: block;
+  font-size: 2rem;
+  margin: 10px auto;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+#map {
+  height: 400px;
+  width: 90%;
+  margin: 20px auto;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+#searchBtn {
+  cursor: pointer;
+  z-index: 99;
+  pointer-events: auto;
+  transition: all 0.2s ease;
+}
+
+#searchBtn:hover {
+  transform: scale(1.05);
+  background-color: var(--accent-color, #007bff);
+  color: #fff;
+}
+/* ============================
+   🌗 Theme Toggle Switch
+============================ */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: first baseline;
+  margin-left: auto;
+}
+
+.switch {
+  position: absolute;
+  display: inline-flex;
+  width: 52px;
+  height: 28px;
+  background-color: #ccc;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+#themeSwitch:checked + .switch {
+  background-color: #00b4d8;
+  
+}
+
+#themeSwitch:checked + .switch::after {
+  transform: translateX(24px);
+}
+#themeSwitch{
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ============================
+   🌙 Dark Mode Styles
+============================ */
+body.dark-mode {
+  background-color: #0d1b2a;
+  color: #e0e1dd;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.dark-mode .card {
+  background-color: #1b263b;
+  color: #e0e1dd;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode header {
+  background: linear-gradient(90deg, #1b263b, #0d1b2a);
+}
+
+body.dark-mode #searchBtn {
+  background: #0077b6;
+}
+
+body.dark-mode #searchBtn:hover {
+  background: #0096c7;
+}
+/* Theme Toggle Container */
+.theme-toggle {
+  position: fixed;         /* Stick it at the top */
+  top: 15px;               /* Distance from the top */
+  right: 20px;             /* Distance from the right edge */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 1000;           /* Ensure it's above other content */
+}
+
+/* Hide the checkbox */
+.theme-toggle input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The visible switch */
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 52px;
+  height: 28px;
+  background-color: #ccc;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+/* The moving circle */
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+/* Checked (dark mode on) */
+input:checked + .switch {
+  background-color: #00b4d8;
+}
+
+input:checked + .switch::after {
+  transform: translateX(24px);
+}
+/* Make header stack on small screens */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .search-box {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  #cityInput {
+    width: 90%;
+    margin-bottom: 10px;
+  }
+
+  #searchBtn {
+    width: 60%;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+
+  .forecast-container {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
+
+  #map {
+    height: 300px;
+  }
+}
+/* Theme Toggle Switch */
+.theme-toggle {
+  position: absolute;
+  top: 20px;          /* Adjust this up/down as needed */
+  right: 20px;        /* Move away from the right edge */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 1000;      /* Keeps it above other elements */
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+  background-color: #ccc;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+input[type="checkbox"] {
+  display: none; /* Hide checkbox completely */
+}
+
+input[type="checkbox"]:checked + .switch {
+  background-color: #00b4d8;
+}
+
+input[type="checkbox"]:checked + .switch::after {
+  transform: translateX(24px);
+}
